@@ -1,11 +1,13 @@
 # voyager-keymap
 
-My ZSA Voyager layout as plain QMK source, built and flashed locally instead
+Build and flash a ZSA Voyager layout locally from a plain text file, instead
 of through Oryx.
 
-The layout lives in `layout.txt`, drawn in the shape of the keyboard, and
-`make` turns it into `keymaps/very_normal/keymap.c` with `keymapgen.py`.
-Edit `layout.txt`; the generated `keymap.c` isn't kept in the repo. This repo is
+A layout is a `layout.txt`, drawn in the shape of the keyboard, and `make`
+turns it into `keymaps/very_normal/keymap.c` with `keymapgen.py`. The
+`layout.txt` here is an example (mine, as it was when this started); keep
+yours wherever you like, like [keyboard-layout](https://github.com/markryall/keyboard-layout)
+does. The generated `keymap.c` isn't kept in the repo. This repo is
 a [QMK external userspace](https://docs.qmk.fm/newbs_external_userspace): ZSA's
 QMK fork is cloned into `.qmk/` (ignored) on the branch in the `Makefile`, and
 never edited.
@@ -21,8 +23,9 @@ make setup                 # clone ZSA's fork into .qmk/
 ## Use
 
 ```sh
-make         # compile; the .bin lands in the repo root
-make flash   # compile and flash it with zapp
+make                              # compile the example; the .bin lands in the repo root
+make LAYOUT=~/my/layout.txt       # compile yours
+make LAYOUT=~/my/layout.txt flash # compile yours and flash it with zapp
 ```
 
 ## layout.txt

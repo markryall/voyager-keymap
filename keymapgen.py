@@ -388,6 +388,12 @@ def main(argv):
         code = generate(km, keyboard)
     except LayoutError as e:
         sys.exit(f"{layout_path}: {e}")
+    try:
+        with open(out_path) as f:
+            if f.read() == code:
+                return
+    except FileNotFoundError:
+        pass
     with open(out_path, "w") as f:
         f.write(code)
 

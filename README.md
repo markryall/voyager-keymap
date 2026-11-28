@@ -41,11 +41,11 @@ layer is the one the board starts on. Lines starting with `#` are comments.
 | `no`           | nothing                                               |
 | `unds`         | underscore (`_` is taken)                             |
 | `tab` `esc` `bspc` `del` `enter` `spc` | those keys                    |
-| `shift` `ctl` `alt` `gui` (`rshift`, `rctl`, ...) | modifiers           |
+| `shift` `ctl` `alt` `gui` (`rshift`, `rctl`, ...) | modifiers; on a Mac `cmd` is `gui` and `opt` is `alt` |
 | `left` `right` `up` `down` `home` `end` `pgup` `pgdn` | navigation      |
 | `vold` `volu` `mute` `rgb_tog` `rgb_mod` `f1`..`f24` | the rest         |
 | `C-u` `S-v` `A-C-spc` `H-c` | with Ctrl, Shift, Alt, GUI; `H-` is all four |
-| `s+ctl`        | s on tap, Ctrl on hold (left or right Ctrl by the side it's on; `s+rctl` to choose) |
+| `s+ctl` `t+cmd` | s on tap, Ctrl on hold (left or right by the side it's on; `s+rctl` to choose) |
 | `tab>numbers`  | tab on tap, the `numbers` layer on hold               |
 | `@lower`       | the `lower` layer while held                          |
 | `"gg"`         | types gg                                              |

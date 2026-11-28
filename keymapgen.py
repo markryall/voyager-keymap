@@ -46,6 +46,11 @@ NAMED = {
     "rctl": "KC_RIGHT_CTRL",
     "ralt": "KC_RIGHT_ALT",
     "rgui": "KC_RIGHT_GUI",
+    # Mac names: Cmd is GUI, Option is Alt.
+    "cmd": "KC_LEFT_GUI",
+    "opt": "KC_LEFT_ALT",
+    "rcmd": "KC_RIGHT_GUI",
+    "ropt": "KC_RIGHT_ALT",
     "vold": "KC_AUDIO_VOL_DOWN",
     "volu": "KC_AUDIO_VOL_UP",
     "mute": "KC_AUDIO_MUTE",
@@ -97,7 +102,7 @@ HYPER = ["LALT", "LGUI", "LCTL", "LSFT"]
 
 # Home-row mod names for x+mod; the side of the board picks left or right
 # unless the name says (lctl, rgui, ...).
-MODS = {"ctl": "CTL", "shift": "SFT", "alt": "ALT", "gui": "GUI"}
+MODS = {"ctl": "CTL", "shift": "SFT", "alt": "ALT", "gui": "GUI", "opt": "ALT", "cmd": "GUI"}
 MODIFIER_KEYS = {"KC_LEFT_CTRL", "KC_LEFT_SHIFT", "KC_LEFT_ALT", "KC_LEFT_GUI",
                  "KC_RIGHT_CTRL", "KC_RIGHT_SHIFT", "KC_RIGHT_ALT", "KC_RIGHT_GUI"}
 

@@ -60,5 +60,7 @@ The names come from [ZSA's colour namer](https://colours.zsa.io), the one
 Oryx uses: `curl -X POST https://colours.zsa.io/names -H 'Content-Type:
 application/json' -d '{"hexes":["#9E1DCC"]}'` says Prom Queen.
 
-Started from Oryx layout `Xx6pM` revision `v6lKrl` (firmware 25.0), and
-`layout.txt` builds byte-for-byte the firmware Oryx made from it.
+Started from Oryx layout `Xx6pM` revision `v6lKrl` (firmware 25.0).
+`layout.txt` builds byte-for-byte what that revision's exported source builds
+here. Oryx's own `.bin` differs, since it compiles with a newer gcc; to go
+back to it, `zapp flash tmp/oryx-v6lKrl.bin`, or flash the revision from Oryx.

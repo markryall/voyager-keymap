@@ -1,0 +1,5 @@
+.qmk/
+.build/
+tmp/
+*.bin
+*.hex

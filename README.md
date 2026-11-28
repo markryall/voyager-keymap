@@ -7,7 +7,7 @@ A layout is a `layout.txt`, drawn in the shape of the keyboard, and `make`
 turns it into `keymaps/very_normal/keymap.c` with `keymapgen.py`. The
 `layout.txt` here is an example (mine, as it was when this started); keep
 yours wherever you like, like [keyboard-layout](https://github.com/markryall/keyboard-layout)
-does. The generated `keymap.c` isn't kept in the repo. This repo is
+does. The generated `keymap.c` and `config.h` aren't kept in the repo. This repo is
 a [QMK external userspace](https://docs.qmk.fm/newbs_external_userspace): ZSA's
 QMK fork is cloned into `.qmk/` (ignored) on the branch in the `Makefile`, and
 never edited.
@@ -50,6 +50,18 @@ layer is the one the board starts on. Lines starting with `#` are comments.
 | `@lower`       | the `lower` layer while held                          |
 | `"gg"`         | types gg                                              |
 | `KC_...`, `LCTL(KC_X)` | any QMK keycode, as is                        |
+
+`setting NAME VALUE` (or `setting NAME` for a flag) goes into the generated
+`config.h`, beside the defaults Oryx uses. Mine:
+
+```
+setting CHORDAL_HOLD        # home row mods only hold with a key on the other hand
+setting FLOW_TAP_TERM 150   # typing fast, they're always letters
+setting RETRO_TAPPING       # held and let go alone, still the letter
+```
+
+With `CHORDAL_HOLD` the thumb keys are exempt, so a thumb layer works with
+keys on its own side.
 
 A `lights` block after a layer colours its keys while that layer is on, in
 the same shape, with `.` for off. Colours are named first:

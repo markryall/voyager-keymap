@@ -7,7 +7,11 @@ the key names. The key and LED order come from QMK's keyboard.json, so the
 same file builds for the wired and wireless Voyager.
 
 Usage: keymapgen.py LAYOUT KEYBOARD_JSON OUT
+
+OUT is the keymap.c to write; config.h goes beside it.
 """
+
+import os
 
 import colorsys
 import json
@@ -110,6 +114,7 @@ class Keymap:
         self.layers = []  # (name, [token]*KEYS, lights or None)
         self.macros = []  # strings to send
         self.dual = []  # (tap keycode, layer name)
+        self.settings = {}  # config.h defines: name -> value ("" for a flag)
 
     def layer_names(self):
         return [name for name, _, _ in self.layers]
@@ -128,7 +133,15 @@ def parse(text):
     while i < len(lines):
         n, line = lines[i]
         words = line.split()
-        if words[0] == "color":
+        if words[0] == "setting":
+            # setting FLOW_TAP_TERM 150   # a comment
+            # setting CHORDAL_HOLD
+            words = line.split(" #", 1)[0].split(None, 2)
+            if len(words) < 2 or not re.fullmatch(r"[A-Z][A-Z0-9_]*", words[1]):
+                raise LayoutError(f"line {n}: expected `setting NAME [VALUE]`")
+            km.settings[words[1]] = words[2].strip() if len(words) > 2 else ""
+            i += 1
+        elif words[0] == "color":
             # color queen = 203 218 204   # a comment
             # color queen = #9E1DCC
             words = line.split(" #", 1)[0].split()
@@ -164,7 +177,7 @@ def parse(text):
                 name, keys, _ = km.layers[-1]
                 km.layers[-1] = (name, keys, tokens)
         else:
-            raise LayoutError(f"line {n}: expected `color`, `layer` or `lights`, got {words[0]!r}")
+            raise LayoutError(f"line {n}: expected `setting`, `color`, `layer` or `lights`, got {words[0]!r}")
     if not km.layers:
         raise LayoutError("no layers")
     return km
@@ -267,6 +280,13 @@ def generate(km, keyboard):
     for name, codes in layers:
         w(f"  [{name}] = LAYOUT_voyager(\n    " + ", ".join(codes) + "\n  ),\n")
     w("};\n\n")
+
+    if "CHORDAL_HOLD" in km.settings:
+        # A hold only counts with a key on the other hand. Thumb keys are
+        # exempt, so a thumb layer works with keys on its own side.
+        hands = ["'*'" if i >= 48 else f"'{side(i)}'" for i in range(KEYS)]
+        w("const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_voyager(\n    ")
+        w(", ".join(hands) + "\n);\n\n")
 
     lit = [(name.upper(), lights) for name, _, lights in km.layers if lights]
     w("extern rgb_config_t rgb_matrix_config;\n\n")
@@ -376,6 +396,33 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return "".join(out)
 
 
+# What Oryx puts in every Voyager config.h; a setting with the same name wins.
+CONFIG_DEFAULTS = {
+    "USB_SUSPEND_WAKEUP_DELAY": "0",
+    "LAYER_STATE_8BIT": "",
+    "RGB_MATRIX_STARTUP_SPD": "60",
+}
+
+
+def config(km):
+    defines = {**CONFIG_DEFAULTS, **km.settings}
+    lines = ["// Generated from layout.txt by keymapgen.py. Edit layout.txt, not this.\n"]
+    for name, value in defines.items():
+        lines.append(f"#define {name} {value}".rstrip() + "\n")
+    return "".join(lines)
+
+
+def write_if_changed(path, text):
+    try:
+        with open(path) as f:
+            if f.read() == text:
+                return
+    except FileNotFoundError:
+        pass
+    with open(path, "w") as f:
+        f.write(text)
+
+
 def main(argv):
     if len(argv) != 4:
         sys.exit(__doc__.strip())
@@ -388,14 +435,8 @@ def main(argv):
         code = generate(km, keyboard)
     except LayoutError as e:
         sys.exit(f"{layout_path}: {e}")
-    try:
-        with open(out_path) as f:
-            if f.read() == code:
-                return
-    except FileNotFoundError:
-        pass
-    with open(out_path, "w") as f:
-        f.write(code)
+    write_if_changed(out_path, code)
+    write_if_changed(os.path.join(os.path.dirname(out_path), "config.h"), config(km))
 
 
 if __name__ == "__main__":

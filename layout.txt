@@ -1,5 +1,8 @@
 # My Voyager layout. `make` turns this into keymap.c; see README.md.
 
+# Settings go into config.h: `setting NAME VALUE`, or `setting NAME` for a flag.
+setting SERIAL_NUMBER "Xx6pM/v6lKrl"
+
 # Colours: a short name for the lights grids, then QMK HSV (hue, saturation,
 # value, each 0-255) or a #hex. The comment is the name ZSA's Oryx gives it.
 color cadmium    =  41 255 255   # Cadmium Yellow #FFF500

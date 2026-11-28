@@ -3,3 +3,5 @@
 tmp/
 *.bin
 *.hex
+keyboards/zsa/voyager/keymaps/very_normal/keymap.c
+__pycache__/

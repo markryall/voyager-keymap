@@ -10,7 +10,9 @@ export PATH := $(shell brew --prefix)/opt/arm-none-eabi-gcc@8/bin:$(shell brew -
 
 .PHONY: build flash setup clean
 
-build: .qmk/.ready
+KEYMAP_C := keyboards/$(KEYBOARD)/keymaps/$(KEYMAP)/keymap.c
+
+build: .qmk/.ready $(KEYMAP_C)
 	qmk compile -kb $(KEYBOARD) -km $(KEYMAP)
 
 # Flashes over the cable with ZSA's zapp (brew install zapp).
@@ -19,10 +21,13 @@ flash: build
 
 setup: .qmk/.ready
 
+$(KEYMAP_C): layout.txt keymapgen.py .qmk/.ready
+	python3 keymapgen.py layout.txt .qmk/keyboards/$(KEYBOARD)/keyboard.json $@
+
 .qmk/.ready:
 	git clone --depth 1 --branch $(QMK_BRANCH) --recurse-submodules --shallow-submodules \
 		https://github.com/zsa/qmk_firmware .qmk
 	touch $@
 
 clean:
-	rm -rf .build *.bin
+	rm -rf .build *.bin $(KEYMAP_C)

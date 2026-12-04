@@ -1,0 +1,78 @@
+# ZSA's default layout for the wireless Voyager with a Navigator trackpad
+# (left) and trackball (right): Oryx layout q6ENV, revision DzvR7K. `make
+# LAYOUT=wireless.txt` turns this into keymap.c; see README.md.
+
+keyboard wireless_voyager
+
+# The Navigators, and the layer that comes on by itself when one moves.
+module navigator_trackball
+module navigator_trackpad
+module automouse
+
+setting SERIAL_NUMBER "q6ENV/DzvR7K"
+setting NAVIGATOR_TRACKBALL_CPI 90
+setting NAVIGATOR_SCROLL_DIVIDER 25
+setting AUTOMOUSE_LAYER automouse
+setting AUTOMOUSE_THRESHOLD 10
+setting AUTOMOUSE_SCROLL_THRESHOLD AUTOMOUSE_THRESHOLD / NAVIGATOR_SCROLL_DIVIDER
+setting AUTOMOUSE_ONESHOT_TRACKBALL false
+setting AUTOMOUSE_ONESHOT_TRACKPAD false
+
+color red       =   0 255 255   # Red #FF0000
+color sparkle   = 152 255 255   # Blue Sparkle #0075FF
+color fuchsia   = 222 255 255   # Fuchsia Flame #FF00D4
+color harlequin =  74 255 255   # Harlequin #42FF00
+color icelandic = 169 255 255   # Icelandic Water #000EFF
+color cadmium   =  41 255 255   # Cadmium Yellow #FFF500
+color vitamin   =  25 255 255   # Vitamin C #FF9900
+
+# Both shifts together are Caps Lock.
+combo caps = '+shift bspc+shift
+
+layer main
+  =+esc      1     2   3 4 5>board     6 7 8 9 0     -
+  caps_word  q     w   e r t           y u i o p     \
+  bspc+shift a     s   d f g           h j k l ;     '+shift
+  gui        z+alt x   c v b           n m , . /+alt rctl
+                   enter>symnum tab+ctl   bspc+lshift spc>system
+
+layer symnum
+  esc f1 f2 f3 f4 f5   f6 f7 f8 f9 f10 f11
+  `   !  @  #  $  %    -  7  8  9  /   f12
+  _   ^  &  *  (  )    +  4  5  6  *   bspc
+  _   _  [  ]  {  }    0  1  2  3  =   enter
+               _  _    _  _
+
+layer system
+  _ _    _    _    _    _   _    _       _     _   _ _
+  _ _    vold volu mute _   pgup home    up    end _ _
+  _ prev next stop play _   pgdn left    down  right _ _
+  _ _    _    _    _    _   _    C-S-tab C-tab _   _ _
+                   _    _   _    _
+
+layer board
+  ship _ _ _ _ _         _       _             _            _       _           boot
+  _    _ _ _ _ _         _       _             _            _       _           _
+  _    _ _ _ _ _         hsv:red hsv:harlequin hsv:icelandic _      _           _
+  _    _ _ _ _ _         rgb_vai rgb_vad       rgb_sld      rgb_mod layer_color rgb_tog
+             _ bt_menu   _       _
+lights
+  red . . . . .         .   .         .         .       .       fuchsia
+  .   . . . . .         .   .         .         .       .       .
+  .   . . . . .         red harlequin icelandic .       .       .
+  .   . . . . .         .   .         .         .       cadmium vitamin
+            . sparkle   .   .
+
+layer mouse
+  cpi_down cpi_up _ _    _    lock            _ _ _ _ _ _
+  _        _      _ _    btn3 toggle_scroll   _ _ _ _ _ _
+  _        _      _ btn2 btn1 drag_scroll     _ _ _ _ _ _
+  _        _      _ _    _    _               _ _ _ _ _ _
+                         _    _               _ _
+
+layer automouse
+  cpi_down cpi_up _ _    _    lock            _ _ _ _ _ _
+  _        _      _ _    btn3 toggle_scroll   _ _ _ _ _ _
+  _        _      _ btn2 btn1 drag_scroll     _ _ _ _ _ _
+  _        _      _ _    _    _               _ _ _ _ _ _
+                         _    _               _ _

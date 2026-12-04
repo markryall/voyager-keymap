@@ -3,6 +3,6 @@
 tmp/
 *.bin
 *.hex
-keyboards/zsa/voyager/keymaps/very_normal/keymap.c
 __pycache__/
-keyboards/zsa/voyager/keymaps/very_normal/config.h
+# keymapgen.py writes the whole keymap folder, for whichever board.
+keyboards/zsa/*/keymaps/very_normal/
